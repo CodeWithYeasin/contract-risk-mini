@@ -1,0 +1,399 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Legal Clause Analyzer - AI-Powered Risk Detection</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#2563EB',
+                        secondary: '#64748B',
+                        success: '#10B981',
+                        warning: '#F59E0B',
+                        error: '#EF4444',
+                        surface: '#FFFFFF',
+                        background: '#FAFAFA'
+                    },
+                    fontFamily: {
+                        'sans': ['Inter', 'system-ui', '-apple-system', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-background font-sans">
+    <!-- Navigation Header -->
+    <nav class="bg-surface border-b border-gray-200 sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-3">
+                    <div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
+                        <i class="fas fa-shield-alt text-white text-sm"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-semibold text-gray-900">Legal Clause Analyzer</h1>
+                        <p class="text-xs text-secondary">AI-Powered Risk Detection</p>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button class="text-secondary hover:text-gray-900 transition-colors">
+                        <i class="fas fa-question-circle"></i>
+                    </button>
+                    <button class="text-secondary hover:text-gray-900 transition-colors">
+                        <i class="fas fa-cog"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        
+        <!-- @COMPONENT: FileUploadSection [shows upload area and form] -->
+        <!-- Upload Section -->
+        <div class="bg-surface rounded-xl shadow-sm border border-gray-200 p-8 mb-8">
+            <div class="text-center mb-8">
+                <h2 class="text-2xl font-semibold text-gray-900 mb-2">Upload Legal Document</h2>
+                <p class="text-secondary">Upload a PDF contract or legal document for AI-powered risk analysis</p>
+            </div>
+
+            <!-- File Upload Area -->
+            <div class="relative">
+                <div class="border-2 border-dashed border-gray-300 rounded-xl p-12 text-center hover:border-primary transition-colors cursor-pointer group" 
+                     data-implementation="Handle file drop and click upload">
+                    <div class="flex flex-col items-center space-y-4">
+                        <div class="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center group-hover:bg-blue-50 transition-colors">
+                            <i class="fas fa-file-pdf text-2xl text-gray-400 group-hover:text-primary transition-colors"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-900 mb-1">Drop your PDF here</h3>
+                            <p class="text-secondary">or <span class="text-primary font-medium">browse files</span></p>
+                        </div>
+                        <p class="text-sm text-gray-500">Supports PDF files up to 10MB</p>
+                    </div>
+                    <input type="file" accept=".pdf" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" 
+                           data-mock="true" data-implementation="File input handler">
+                </div>
+
+                <!-- Selected File Display (hidden by default) -->
+                <div class="mt-4 p-4 bg-gray-50 rounded-lg border hidden" data-mock="true" data-state="file-selected">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-file-pdf text-error text-lg"></i>
+                            <div>
+                                <p class="font-medium text-gray-900" data-bind="selectedFile.name">employment-contract.pdf</p>
+                                <p class="text-sm text-secondary" data-bind="selectedFile.size">2.4 MB</p>
+                            </div>
+                        </div>
+                        <button class="text-gray-400 hover:text-gray-600" data-event="click:removeFile">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex justify-center mt-8">
+                <button class="bg-primary hover:bg-blue-700 text-white px-8 py-3 rounded-lg font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center space-x-2"
+                        data-event="click:analyzeDocument" data-implementation="Submit file to Django backend">
+                    <i class="fas fa-search"></i>
+                    <span>Analyze Document</span>
+                </button>
+            </div>
+        </div>
+        <!-- @END_COMPONENT: FileUploadSection -->
+
+        <!-- @COMPONENT: LoadingState [shows while analysis is in progress] -->
+        <!-- Loading State (hidden by default) -->
+        <div class="bg-surface rounded-xl shadow-sm border border-gray-200 p-8 mb-8 hidden" data-state="loading">
+            <div class="text-center">
+                <div class="flex justify-center mb-4">
+                    <div class="w-12 h-12 border-4 border-primary border-t-transparent rounded-full animate-spin"></div>
+                </div>
+                <h3 class="text-lg font-medium text-gray-900 mb-2">Analyzing Document</h3>
+                <p class="text-secondary">AI is examining your document for potential risk clauses...</p>
+                
+                <!-- Progress Steps -->
+                <div class="mt-6 max-w-md mx-auto">
+                    <div class="space-y-3">
+                        <div class="flex items-center text-sm" data-step="extracting">
+                            <div class="w-5 h-5 rounded-full bg-success flex items-center justify-center mr-3">
+                                <i class="fas fa-check text-white text-xs"></i>
+                            </div>
+                            <span class="text-gray-900">Extracting text from PDF</span>
+                        </div>
+                        <div class="flex items-center text-sm" data-step="analyzing">
+                            <div class="w-5 h-5 rounded-full bg-primary flex items-center justify-center mr-3">
+                                <div class="w-2 h-2 bg-white rounded-full animate-pulse"></div>
+                            </div>
+                            <span class="text-gray-900">Analyzing with AI</span>
+                        </div>
+                        <div class="flex items-center text-sm" data-step="formatting">
+                            <div class="w-5 h-5 rounded-full bg-gray-300 mr-3"></div>
+                            <span class="text-gray-500">Formatting results</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- @END_COMPONENT: LoadingState -->
+
+        <!-- @COMPONENT: ResultsSection [displays analysis results] -->
+        <!-- Results Section (hidden by default) -->
+        <div class="space-y-6 hidden" data-state="results" data-mock="true">
+            
+            <!-- Results Header -->
+            <div class="bg-surface rounded-xl shadow-sm border border-gray-200 p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <div>
+                        <h2 class="text-xl font-semibold text-gray-900">Analysis Results</h2>
+                        <p class="text-secondary">Document analyzed on <span data-bind="analysis.date">March 15, 2024 at 2:30 PM</span></p>
+                    </div>
+                    <div class="flex items-center space-x-3">
+                        <button class="bg-gray-100 hover:bg-gray-200 text-gray-700 px-4 py-2 rounded-lg font-medium transition-colors flex items-center space-x-2"
+                                data-event="click:downloadPDF" data-implementation="Generate PDF using jsPDF">
+                            <i class="fas fa-download"></i>
+                            <span>Download PDF</span>
+                        </button>
+                        <button class="bg-primary hover:bg-blue-700 text-white px-4 py-2 rounded-lg font-medium transition-colors"
+                                data-event="click:analyzeNew">
+                            <span>Analyze New Document</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Summary Stats -->
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                    <div class="bg-gray-50 rounded-lg p-4 text-center">
+                        <div class="text-2xl font-bold text-gray-900" data-bind="analysis.totalClauses">12</div>
+                        <div class="text-sm text-secondary">Total Clauses</div>
+                    </div>
+                    <div class="bg-red-50 rounded-lg p-4 text-center">
+                        <div class="text-2xl font-bold text-error" data-bind="analysis.highRisk">3</div>
+                        <div class="text-sm text-error">High Risk</div>
+                    </div>
+                    <div class="bg-amber-50 rounded-lg p-4 text-center">
+                        <div class="text-2xl font-bold text-warning" data-bind="analysis.mediumRisk">4</div>
+                        <div class="text-sm text-warning">Medium Risk</div>
+                    </div>
+                    <div class="bg-green-50 rounded-lg p-4 text-center">
+                        <div class="text-2xl font-bold text-success" data-bind="analysis.lowRisk">5</div>
+                        <div class="text-sm text-success">Low Risk</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Risk Categories -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                
+                <!-- High Risk Clauses -->
+                <!-- @MAP: highRiskClauses.map(clause => ( -->
+                <div class="bg-surface rounded-xl shadow-sm border-l-4 border-error border-r border-t border-b border-gray-200 p-6">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="flex items-center space-x-2">
+                            <div class="w-6 h-6 bg-error rounded-full flex items-center justify-center">
+                                <i class="fas fa-exclamation text-white text-xs"></i>
+                            </div>
+                            <h3 class="font-semibold text-gray-900">High Risk Clause</h3>
+                        </div>
+                        <span class="bg-red-100 text-error px-2 py-1 rounded-full text-xs font-medium">Critical</span>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <div>
+                            <h4 class="font-medium text-gray-900 mb-2" data-bind="clause.title">Unlimited Liability Clause</h4>
+                            <div class="bg-gray-50 rounded-lg p-3 text-sm text-gray-700 font-mono" data-bind="clause.text">
+                                "The Employee shall be liable for any and all damages, losses, or expenses incurred by the Company, without limitation as to amount or type, including but not limited to direct, indirect, consequential, and punitive damages."
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <h4 class="font-medium text-gray-900 mb-2">Risk Assessment</h4>
+                            <p class="text-sm text-gray-600" data-bind="clause.risk">
+                                This clause exposes you to unlimited financial liability, which could result in catastrophic personal financial consequences for even minor mistakes or circumstances beyond your control.
+                            </p>
+                        </div>
+                        
+                        <div>
+                            <h4 class="font-medium text-gray-900 mb-2">Recommendation</h4>
+                            <p class="text-sm text-gray-600" data-bind="clause.recommendation">
+                                Negotiate to cap liability at a reasonable amount (e.g., annual salary) and exclude liability for circumstances beyond your reasonable control. Consider requesting that liability be limited to willful misconduct or gross negligence.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <!-- @END_MAP )) -->
+
+                <!-- Medium Risk Clause -->
+                <div class="bg-surface rounded-xl shadow-sm border-l-4 border-warning border-r border-t border-b border-gray-200 p-6">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="flex items-center space-x-2">
+                            <div class="w-6 h-6 bg-warning rounded-full flex items-center justify-center">
+                                <i class="fas fa-exclamation-triangle text-white text-xs"></i>
+                            </div>
+                            <h3 class="font-semibold text-gray-900">Medium Risk Clause</h3>
+                        </div>
+                        <span class="bg-amber-100 text-warning px-2 py-1 rounded-full text-xs font-medium">Caution</span>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <div>
+                            <h4 class="font-medium text-gray-900 mb-2">Non-Compete Agreement</h4>
+                            <div class="bg-gray-50 rounded-lg p-3 text-sm text-gray-700 font-mono">
+                                "Employee agrees not to engage in any business activities that compete with the Company for a period of 24 months following termination of employment within a 50-mile radius."
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <h4 class="font-medium text-gray-900 mb-2">Risk Assessment</h4>
+                            <p class="text-sm text-gray-600">
+                                This broad non-compete clause may significantly limit your future employment opportunities and career advancement for an extended period.
+                            </p>
+                        </div>
+                        
+                        <div>
+                            <h4 class="font-medium text-gray-900 mb-2">Recommendation</h4>
+                            <p class="text-sm text-gray-600">
+                                Negotiate to reduce the time period to 6-12 months and narrow the geographic scope and definition of "competing business" to be more specific to your actual role and responsibilities.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Low Risk Clause -->
+                <div class="bg-surface rounded-xl shadow-sm border-l-4 border-success border-r border-t border-b border-gray-200 p-6">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="flex items-center space-x-2">
+                            <div class="w-6 h-6 bg-success rounded-full flex items-center justify-center">
+                                <i class="fas fa-check text-white text-xs"></i>
+                            </div>
+                            <h3 class="font-semibold text-gray-900">Low Risk Clause</h3>
+                        </div>
+                        <span class="bg-green-100 text-success px-2 py-1 rounded-full text-xs font-medium">Acceptable</span>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <div>
+                            <h4 class="font-medium text-gray-900 mb-2">Confidentiality Agreement</h4>
+                            <div class="bg-gray-50 rounded-lg p-3 text-sm text-gray-700 font-mono">
+                                "Employee agrees to maintain confidentiality of Company's proprietary information and trade secrets during and after employment."
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <h4 class="font-medium text-gray-900 mb-2">Risk Assessment</h4>
+                            <p class="text-sm text-gray-600">
+                                This is a standard confidentiality clause that is reasonable and commonly accepted in employment agreements.
+                            </p>
+                        </div>
+                        
+                        <div>
+                            <h4 class="font-medium text-gray-900 mb-2">Recommendation</h4>
+                            <p class="text-sm text-gray-600">
+                                This clause appears fair and standard. Ensure it doesn't prevent you from using general skills and knowledge gained during employment.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Additional Analysis -->
+                <div class="bg-surface rounded-xl shadow-sm border border-gray-200 p-6">
+                    <div class="flex items-center space-x-2 mb-4">
+                        <div class="w-6 h-6 bg-blue-500 rounded-full flex items-center justify-center">
+                            <i class="fas fa-lightbulb text-white text-xs"></i>
+                        </div>
+                        <h3 class="font-semibold text-gray-900">Overall Recommendations</h3>
+                    </div>
+                    
+                    <div class="space-y-3">
+                        <div class="flex items-start space-x-3">
+                            <div class="w-2 h-2 bg-primary rounded-full mt-2 flex-shrink-0"></div>
+                            <p class="text-sm text-gray-600">Consider consulting with an employment attorney before signing, especially regarding the unlimited liability clause.</p>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <div class="w-2 h-2 bg-primary rounded-full mt-2 flex-shrink-0"></div>
+                            <p class="text-sm text-gray-600">Request clarification on vague terms and negotiate more favorable terms where possible.</p>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <div class="w-2 h-2 bg-primary rounded-full mt-2 flex-shrink-0"></div>
+                            <p class="text-sm text-gray-600">Ensure you understand all obligations and potential consequences before agreeing to the contract.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- @END_COMPONENT: ResultsSection -->
+
+        <!-- Error State (hidden by default) -->
+        <div class="bg-surface rounded-xl shadow-sm border border-gray-200 p-8 text-center hidden" data-state="error">
+            <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                <i class="fas fa-exclamation-triangle text-error text-2xl"></i>
+            </div>
+            <h3 class="text-lg font-medium text-gray-900 mb-2">Analysis Failed</h3>
+            <p class="text-secondary mb-4" data-bind="error.message">Unable to process the uploaded document. Please ensure it's a valid PDF file and try again.</p>
+            <button class="bg-primary hover:bg-blue-700 text-white px-6 py-2 rounded-lg font-medium transition-colors"
+                    data-event="click:retry">
+                Try Again
+            </button>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-surface border-t border-gray-200 mt-16">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="flex items-center space-x-3 mb-4 md:mb-0">
+                    <div class="w-6 h-6 bg-primary rounded flex items-center justify-center">
+                        <i class="fas fa-shield-alt text-white text-xs"></i>
+                    </div>
+                    <span class="text-gray-600 text-sm">Legal Clause Analyzer</span>
+                </div>
+                <div class="flex items-center space-x-6 text-sm text-secondary">
+                    <a href="#" class="hover:text-gray-900 transition-colors">Privacy Policy</a>
+                    <a href="#" class="hover:text-gray-900 transition-colors">Terms of Service</a>
+                    <a href="#" class="hover:text-gray-900 transition-colors">Support</a>
+                </div>
+            </div>
+            <div class="mt-4 pt-4 border-t border-gray-200 text-center">
+                <p class="text-xs text-secondary">
+                    <i class="fas fa-info-circle mr-1"></i>
+                    This tool provides AI-powered analysis for informational purposes only. Always consult with qualified legal professionals for legal advice.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // TODO: Implement file upload, API communication, and state management
+        (function() {
+            // Simulate state changes for demonstration
+            const states = ['upload', 'loading', 'results', 'error'];
+            let currentState = 0;
+            
+            // Demo state switching (remove in production)
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Tab' && e.shiftKey) {
+                    e.preventDefault();
+                    // Hide all state elements
+                    document.querySelectorAll('[data-state]').forEach(el => el.classList.add('hidden'));
+                    
+                    // Show next state
+                    const nextState = states[currentState % states.length];
+                    const elements = document.querySelectorAll(`[data-state="${nextState}"]`);
+                    elements.forEach(el => el.classList.remove('hidden'));
+                    
+                    currentState++;
+                }
+            });
+        })();
+    </script>
+</body>
+</html>

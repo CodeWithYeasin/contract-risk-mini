@@ -64,13 +64,31 @@ export async function analyzeLegalDocument(text: string): Promise<DocumentAnalys
     };
 
     const response = await ai.models.generateContent({
-      model: "gemini-2.5-pro",
+      model: "gemini-2.5-flash",
       config: {
         systemInstruction: systemPrompt,
         responseMimeType: "application/json",
-        responseSchema: responseSchema,
       },
-      contents: `Analyze this legal document for risky clauses:\n\n${text}`,
+      contents: `Analyze this legal document for risky clauses and return a JSON response with the following structure:
+{
+  "totalClauses": number,
+  "highRisk": number,
+  "mediumRisk": number,  
+  "lowRisk": number,
+  "clauses": [
+    {
+      "title": "string",
+      "text": "string",
+      "riskLevel": "high" | "medium" | "low",
+      "riskAssessment": "string", 
+      "recommendation": "string"
+    }
+  ],
+  "overallRecommendations": ["string"],
+  "analysisDate": "string"
+}
+
+Document text:\n\n${text}`,
     });
 
     const rawJson = response.text;

@@ -5,6 +5,7 @@ This is a legal document analysis application that uses AI to identify and asses
 # User Preferences
 
 Preferred communication style: Simple, everyday language.
+UI Theme: Green color scheme (changed from blue on 2025-01-12)
 
 # System Architecture
 

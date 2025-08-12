@@ -99,7 +99,7 @@ export default function ResultsDisplay({ result, onAnalyzeNew }: ResultsDisplayP
             </button>
             <button 
               onClick={onAnalyzeNew}
-              className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg font-medium transition-colors"
+              className="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg font-medium transition-colors"
             >
               <span>Analyze New Document</span>
             </button>
@@ -174,7 +174,7 @@ export default function ResultsDisplay({ result, onAnalyzeNew }: ResultsDisplayP
         {/* Overall Recommendations */}
         <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
           <div className="flex items-center space-x-2 mb-4">
-            <div className="w-6 h-6 bg-blue-500 rounded-full flex items-center justify-center">
+            <div className="w-6 h-6 bg-green-500 rounded-full flex items-center justify-center">
               <Lightbulb className="text-white w-3 h-3" />
             </div>
             <h3 className="font-semibold text-gray-900">Overall Recommendations</h3>
@@ -183,7 +183,7 @@ export default function ResultsDisplay({ result, onAnalyzeNew }: ResultsDisplayP
           <div className="space-y-3">
             {analysis.overallRecommendations.map((recommendation: string, index: number) => (
               <div key={index} className="flex items-start space-x-3">
-                <div className="w-2 h-2 bg-blue-600 rounded-full mt-2 flex-shrink-0"></div>
+                <div className="w-2 h-2 bg-green-600 rounded-full mt-2 flex-shrink-0"></div>
                 <p className="text-sm text-gray-600">{recommendation}</p>
               </div>
             ))}

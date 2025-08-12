@@ -106,8 +106,8 @@ export default function FileUpload({ onAnalysisStart, onAnalysisComplete, onAnal
         <div 
           className={`border-2 border-dashed rounded-xl p-12 text-center transition-colors cursor-pointer ${
             isDragOver 
-              ? "border-blue-600 bg-blue-50" 
-              : "border-gray-300 hover:border-blue-600 hover:bg-blue-50"
+              ? "border-green-600 bg-green-50" 
+              : "border-gray-300 hover:border-green-600 hover:bg-green-50"
           }`}
           onDrop={handleDrop}
           onDragOver={handleDragOver}
@@ -116,15 +116,15 @@ export default function FileUpload({ onAnalysisStart, onAnalysisComplete, onAnal
         >
           <div className="flex flex-col items-center space-y-4">
             <div className={`w-16 h-16 rounded-full flex items-center justify-center transition-colors ${
-              isDragOver ? "bg-blue-100" : "bg-gray-100"
+              isDragOver ? "bg-green-100" : "bg-gray-100"
             }`}>
               <FileText className={`w-8 h-8 transition-colors ${
-                isDragOver ? "text-blue-600" : "text-gray-400"
+                isDragOver ? "text-green-600" : "text-gray-400"
               }`} />
             </div>
             <div>
               <h3 className="text-lg font-medium text-gray-900 mb-1">Drop your PDF here</h3>
-              <p className="text-gray-600">or <span className="text-blue-600 font-medium">browse files</span></p>
+              <p className="text-gray-600">or <span className="text-green-600 font-medium">browse files</span></p>
             </div>
             <p className="text-sm text-gray-500">Supports PDF files up to 10MB</p>
           </div>
@@ -164,7 +164,7 @@ export default function FileUpload({ onAnalysisStart, onAnalysisComplete, onAnal
         <button 
           onClick={handleAnalyze}
           disabled={!selectedFile}
-          className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-lg font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center space-x-2"
+          className="bg-green-600 hover:bg-green-700 text-white px-8 py-3 rounded-lg font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center space-x-2"
         >
           <Upload className="w-4 h-4" />
           <span>Analyze Document</span>

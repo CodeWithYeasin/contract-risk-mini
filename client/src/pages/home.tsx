@@ -45,7 +45,7 @@ export default function Home() {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16">
             <div className="flex items-center space-x-3">
-              <div className="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center">
+              <div className="w-8 h-8 bg-green-600 rounded-lg flex items-center justify-center">
                 <Shield className="text-white w-4 h-4" />
               </div>
               <div>
@@ -93,7 +93,7 @@ export default function Home() {
             <p className="text-gray-600 mb-4">{error}</p>
             <button 
               onClick={handleReset}
-              className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg font-medium transition-colors"
+              className="bg-green-600 hover:bg-green-700 text-white px-6 py-2 rounded-lg font-medium transition-colors"
             >
               Try Again
             </button>
@@ -106,7 +106,7 @@ export default function Home() {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           <div className="flex flex-col md:flex-row justify-between items-center">
             <div className="flex items-center space-x-3 mb-4 md:mb-0">
-              <div className="w-6 h-6 bg-blue-600 rounded flex items-center justify-center">
+              <div className="w-6 h-6 bg-green-600 rounded flex items-center justify-center">
                 <Shield className="text-white w-3 h-3" />
               </div>
               <span className="text-gray-600 text-sm">Legal Clause Analyzer</span>
